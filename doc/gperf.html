@@ -1,15 +1,15 @@
 <HTML>
 <HEAD>
 <!-- This HTML file has been created by texi2html 1.52b
-     from gperf.texi on 2 January 2017 -->
+     from gperf.texi on 13 April 2025 -->
 
 <META HTTP-EQUIV="content-type" CONTENT="text/html; charset=UTF-8">
 <TITLE>Perfect Hash Function Generator</TITLE>
 </HEAD>
 <BODY>
-<H1>User's Guide to <CODE>gperf</CODE> 3.1</H1>
+<H1>User's Guide to <CODE>gperf</CODE> 3.2</H1>
 <H2>The GNU Perfect Hash Function Generator</H2>
-<H2>Edition 3.1, 26 November 2016</H2>
+<H2>Edition 3.2, 28 October 2024</H2>
 <ADDRESS>Douglas C. Schmidt</ADDRESS>
 <ADDRESS>Bruno Haible</ADDRESS>
 <P>
@@ -56,7 +56,7 @@
 <P><HR><P>
 
 <P>
-Copyright (C) 1989-2016 Free Software Foundation, Inc.
+Copyright (C) 1989-2024 Free Software Foundation, Inc.
 
 </P>
 
@@ -919,7 +919,7 @@ the lookup table.
 lexical analyzers in several production and research compilers and
 language processing tools, including GNU C, GNU C++, GNU Java, GNU Pascal,
 GNU Modula 3, and GNU indent.  Complete C++ source code for <CODE>gperf</CODE> is
-available from <CODE>http://ftp.gnu.org/pub/gnu/gperf/</CODE>.
+available from <CODE>https://ftp.gnu.org/pub/gnu/gperf/</CODE>.
 A paper describing <CODE>gperf</CODE>'s design and implementation in greater
 detail is available in the Second USENIX C++ Conference proceedings
 or from <CODE>http://www.cs.wustl.edu/~schmidt/resume.html</CODE>.
@@ -1738,7 +1738,7 @@ You control its name through the option <SAMP>&lsquo;-Z&rsquo;</SAMP> (or, equiv
 Allowing multiple <CODE>gperf</CODE> generated codes in a single compilation unit.
 
 Assume you invoke <CODE>gperf</CODE> multiple times, with different input files,
-and want the generated code to included from the same source file.  In this
+and want the generated code to be included from the same source file.  In this
 case, you have to customize not only the exported identifiers, but also the
 names of functions with <SAMP>&lsquo;static&rsquo;</SAMP> scope, types, and constants.
 
@@ -1784,7 +1784,7 @@ On the other hand, the output produced by <CODE>gperf</CODE> contains
 essentially all of the input file.  Therefore the output is a
 “derivative work” of the input (in the sense of U.S. copyright law);
 and its copyright status depends on the copyright of the input.  For most
-software licenses, the result is that the the output is under the same
+software licenses, the result is that the output is under the same
 license, with the same copyright holder, as the input that was passed to
 <CODE>gperf</CODE>.
 
@@ -2249,9 +2249,9 @@ associated value influences the static array table size, and a larger
 table should decrease the time required for an unsuccessful search, at
 the expense of extra table space.
 
-The default value is 1, thus the default maximum associated value about
-the same size as the number of keywords (for efficiency, the maximum
-associated value is always rounded up to a power of 2).  The actual
+The default value is 1, thus the default maximum associated value is about
+the same size as the number of keywords.  (For efficiency, the maximum
+associated value is always rounded up to a power of 2.)  The actual
 table size may vary somewhat, since this technique is essentially a
 heuristic.
 </DL>
@@ -2303,10 +2303,8 @@ The following are some limitations with the current release of
 The <CODE>gperf</CODE> utility is tuned to execute quickly, and works quickly
 for small to medium size data sets (around 1000 keywords).  It is
 extremely useful for maintaining perfect hash functions for compiler
-keyword sets.  Several recent enhancements now enable <CODE>gperf</CODE> to
-work efficiently on much larger keyword sets (over 15,000 keywords).
-When processing large keyword sets it helps greatly to have over 8 megs
-of RAM.
+keyword sets.  Since version 3.0, <CODE>gperf</CODE> also works
+efficiently on much larger keyword sets (over 15,000 keywords).
 
 <LI>
 
@@ -2315,7 +2313,7 @@ large if the input keyword file is large or if the keywords are quite
 similar.  This tends to slow down the compilation of the generated C
 code, and <EM>greatly</EM> inflates the object code size.  If this
 situation occurs, consider using the <SAMP>&lsquo;-S&rsquo;</SAMP> option to reduce data
-size, potentially increasing keyword recognition time a negligible
+size, potentially increasing the keyword recognition time by a negligible
 amount.  Since many C compilers cannot correctly generate code for
 large switch statements it is important to qualify the <VAR>-S</VAR> option
 with an appropriate numerical argument that controls the number of
@@ -2565,7 +2563,7 @@ Jump to:
 </P>
 
 <P><HR><P>
-This document was generated on 2 January 2017 using the
+This document was generated on 13 April 2025 using the
 <A HREF="http://wwwinfo.cern.ch/dis/texi2html/">texi2html</A>
 translator version 1.52b.</P>
 </BODY>

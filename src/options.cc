@@ -1,5 +1,5 @@
 /* Handles parsing the Options provided to the user.
-   Copyright (C) 1989-1998, 2000, 2002-2004, 2006-2009, 2011, 2016 Free Software Foundation, Inc.
+   Copyright (C) 1989-1998, 2000, 2002-2004, 2006-2009, 2011, 2016-2018, 2022-2023, 2025 Free Software Foundation, Inc.
    Written by Douglas C. Schmidt <schmidt@ics.uci.edu>
    and Bruno Haible <bruno@clisp.org>.
 
@@ -16,7 +16,7 @@
    GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with this program.  If not, see <http://www.gnu.org/licenses/>.  */
+   along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
 
 /* Specification. */
 #include "options.h"
@@ -26,6 +26,7 @@
 #include <string.h> /* declares strcmp() */
 #include <ctype.h>  /* declares isdigit() */
 #include <limits.h> /* defines CHAR_MAX */
+#include "filename.h"
 #include "getopt.h"
 #include "version.h"
 
@@ -278,7 +279,29 @@ Options::print_options () const
 
   for (int i = 0; i < _argument_count; i++)
     {
-      const char *arg = _argument_vector[i];
+      char *arg = _argument_vector[i];
+
+      if (i == 0)
+        {
+          /* _argument_vector[0] is the program name.  Print only its base name,
+             and also drop its ".exe" suffix on native Windows.
+             This is useful for reproducible builds.  */
+          {
+            char *p = arg + strlen (arg);
+            while (p > arg && ! ISSLASH (p[-1]))
+              p--;
+            arg = p;
+          }
+          {
+            char *p = arg + strlen (arg);
+            if (p - arg > 4
+                && p[-4] == '.'
+                && (p[-3] == 'E' || p[-3] == 'e')
+                && (p[-2] == 'X' || p[-2] == 'x')
+                && (p[-1] == 'E' || p[-1] == 'e'))
+              p[-4] = '\0';
+          }
+        }
 
       /* Escape arg if it contains shell metacharacters.  */
       if (*arg == '-')
@@ -614,6 +637,13 @@ Options::set_slot_name (const char *name)
 {
   if (_slot_name == DEFAULT_SLOT_NAME)
     _slot_name = name;
+}
+
+/* Returns true if the struct initializer suffix has been set.  */
+bool
+Options::has_initializer_suffix () const
+{
+  return _initializer_suffix != DEFAULT_INITIALIZER_SUFFIX;
 }
 
 /* Sets the struct initializer suffix, if not already set.  */
@@ -1017,11 +1047,11 @@ Options::parse_options (int argc, char *argv[])
         case 'v':               /* Print out the version and quit.  */
           fprintf (stdout, "GNU gperf %s\n", version_string);
           fprintf (stdout, "Copyright (C) %s Free Software Foundation, Inc.\n\
-License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>\n\
+License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>\n\
 This is free software: you are free to change and redistribute it.\n\
 There is NO WARRANTY, to the extent permitted by law.\n\
 ",
-                   "1989-2017");
+                   "2025");
           fprintf (stdout, "Written by %s and %s.\n",
                    "Douglas C. Schmidt", "Bruno Haible");
           exit (0);

@@ -7,7 +7,7 @@ Subject: Use texi2any instead of texi2html
  1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/doc/Makefile.in b/doc/Makefile.in
-index 37b488d..835f173 100644
+index 4e96005..44788a0 100644
 --- a/doc/Makefile.in
 +++ b/doc/Makefile.in
 @@ -95,13 +95,12 @@ $(srcdir)/gperf.pdf : $(srcdir)/gperf.texi $(srcdir)/gpl-3.0.texi

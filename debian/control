@@ -2,9 +2,11 @@ Source: gperf
 Section: devel
 Priority: optional
 Maintainer: Hilko Bengen <bengen@debian.org>
-Standards-Version: 3.9.6
-Build-Depends: debhelper (>= 9~), texinfo
+Standards-Version: 4.7.2
+Build-Depends: debhelper-compat (= 13), texinfo
 Homepage: http://www.gnu.org/software/gperf/
+Vcs-Git: https://salsa.debian.org/debian/gperf.git
+Vcs-Browser: https://salsa.debian.org/debian/gperf
 
 Package: gperf
 Architecture: any

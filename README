@@ -13,14 +13,17 @@ See the file NEWS for a list of major changes in the current release.
 
 See the file INSTALL for compilation and installation instructions.
 
+See the file JOIN-GNU to read how you can join the GNU project.
+
 Output from the GPERF program is used to recognize reserved words in
 the GNU C, GNU C++, and GNU Pascal compilers, as well as with the GNU
 indent program.
 
 For general documentation on the coding and usage standards
 this distribution follows, see the GNU standards document
-ftp://ftp.gnu.org/pub/gnu/standards.*, especially the 'Makefile
-Conventions', 'Configuration', and 'User Interfaces' sections.
+https://www.gnu.org/prep/standards/standards.html, especially the
+sections 'Makefile Conventions', 'How Configuration Should Work',
+and 'Standards for Interfaces Generally'.
 
 Mail suggestions and bug reports to <bug-gperf@gnu.org>.  When
 reporting bugs, please include in the subject line the package name

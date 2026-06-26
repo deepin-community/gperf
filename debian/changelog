@@ -1,3 +1,35 @@
+gperf (3.2.1-1) unstable; urgency=medium
+
+  * New upstream version 3.2.1
+    - Produces code that does not rely on __STDC_VERSION__ being defined
+      (Closes: #1102782)
+
+ -- Hilko Bengen <bengen@debian.org>  Sun, 20 Apr 2025 13:00:39 +0200
+
+gperf (3.2-1) unstable; urgency=medium
+
+  * New upstream version 3.2
+  * Drop obsolete patches
+  * Bump Standards-Version
+  * Add Vcs-* fields
+
+ -- Hilko Bengen <bengen@debian.org>  Wed, 09 Apr 2025 00:22:53 +0200
+
+gperf (3.1-3) unstable; urgency=medium
+
+  * Fix make --shuffle robustness test
+
+ -- Hilko Bengen <bengen@debian.org>  Thu, 28 Nov 2024 01:44:56 +0100
+
+gperf (3.1-2) unstable; urgency=medium
+
+  * Bump Standards-Version, Debhelper conpat level
+  * Remove cruft
+  * Add workaround patch for aclocal.m4 not being used in subdirectories
+  * Add patch to make tests resistant against make --shuffle
+
+ -- Hilko Bengen <bengen@debian.org>  Wed, 27 Nov 2024 15:11:17 +0000
+
 gperf (3.1-1) unstable; urgency=medium
 
   * New upstream version 3.1

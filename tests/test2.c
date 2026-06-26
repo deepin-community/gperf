@@ -16,7 +16,11 @@
 #endif
 #if O_BINARY
 # include <io.h>
-# define SET_BINARY(f) setmode (f, O_BINARY)
+# if defined __EMX__ || defined __DJGPP__ || defined __CYGWIN__
+#  define SET_BINARY(f) setmode (f, O_BINARY)
+# else
+#  define SET_BINARY(f) _setmode (f, O_BINARY)
+# endif
 #else
 # define SET_BINARY(f) (void)0
 #endif
@@ -41,7 +45,7 @@ main (int argc, char *argv[])
       char *p = buf;
       while (fread (p, 2, 1, stdin) == 1)
         {
-          if ((p[0] << 8) + p[1] == '\n')
+          if (((unsigned char) p[0] << 8) + (unsigned char) p[1] == '\n')
             break;
           p += 2;
         }
